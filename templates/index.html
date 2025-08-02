@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🩺 AI Health Symptoms Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🩺 AI Health Symptoms Checker</h1>
+        <p class="description">Describe your symptoms in natural language and get AI-powered health insights with medicine recommendations</p>
+        
+        <!-- Debug info (remove in production) -->
+        <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; font-size: 12px;">
+            <strong>Debug Info:</strong><br>
+            Disease: {{ disease if disease else 'None' }}<br>
+            Prescription: {{ prescription if prescription else 'None' }}<br>
+            Error: {{ error if error else 'None' }}
+        </div>
+        
+        <form method="POST">
+            <textarea name="symptoms" placeholder="Describe your symptoms naturally (e.g., 'I am having chest pain and shortness of breath' or 'My head hurts and I feel dizzy')..." required></textarea>
+            <button type="submit">Analyze Symptoms</button>
+        </form>
+
+        {% if error %}
+            <div class="error">
+                <h3>⚠️ Error</h3>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if disease %}
+            <div class="result">
+                <h3>🔍 Analysis Results</h3>
+                
+                {% if analysis %}
+                <div class="analysis-details">
+                    <h4>📊 Analysis Details</h4>
+                    <div class="analysis-item">
+                        <strong>Keywords Extracted:</strong>
+                        <span class="keywords">{{ analysis.keywords|join(', ') }}</span>
+                    </div>
+                    {% if analysis.matched_symptoms %}
+                    <div class="analysis-item">
+                        <strong>Matched Symptoms:</strong>
+                        <span class="matches">{{ analysis.matched_symptoms|join(', ') }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <div class="result-item">
+                    <strong>Condition Severity:</strong> 
+                    <span class="disease">{{ disease }}</span>
+                </div>
+                
+                {% if prescription %}
+                <div class="prescription-section">
+                    <h4>💊 Medicine Recommendations</h4>
+                    
+                    <div class="prescription-general">
+                        <strong>{{ prescription.general }}</strong>
+                    </div>
+                    
+                    {% if prescription.medicines %}
+                    <div class="medicines-list">
+                        <strong>General Medicines:</strong>
+                        <ul>
+                            {% for medicine in prescription.medicines %}
+                            <li>{{ medicine }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                    
+                    {% if prescription.symptom_specific %}
+                    <div class="symptom-specific">
+                        <strong>Symptom-Specific Recommendations:</strong>
+                        {% for symptom, info in prescription.symptom_specific.items() %}
+                        <div class="symptom-medicine">
+                            <h5>{{ symptom.replace('_', ' ').title() }}</h5>
+                            {% if info.medicines %}
+                            <div class="medicines">
+                                <strong>Medicines:</strong>
+                                <ul>
+                                    {% for medicine in info.medicines %}
+                                    <li>{{ medicine }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+                            {% if info.instructions %}
+                            <div class="instructions">
+                                <strong>Instructions:</strong>
+                                <p>{{ info.instructions }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    {% if prescription.instructions %}
+                    <div class="general-instructions">
+                        <strong>General Instructions:</strong>
+                        <p>{{ prescription.instructions }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <div class="disclaimer">
+                    <p><strong>⚠️ Disclaimer:</strong> This is an AI-powered tool for educational purposes only. 
+                    Always consult with a healthcare professional for proper medical diagnosis and treatment.
+                    Do not self-medicate without professional advice.</p>
+                </div>
+            </div>
+        {% endif %}
+        
+        <div class="examples">
+            <h3>💡 Example Inputs</h3>
+            <p>Try these natural language descriptions:</p>
+            <ul>
+                <li>"I am having chest pain and shortness of breath"</li>
+                <li>"My head hurts and I feel dizzy"</li>
+                <li>"I have a fever and cough"</li>
+                <li>"My stomach hurts and I feel nauseous"</li>
+                <li>"I am feeling tired and weak"</li>
+                <li>"I have a skin rash that's very itchy"</li>
+                <li>"My joints are aching and I feel stiff"</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

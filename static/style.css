@@ -1,0 +1,359 @@
+/* static/style.css */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container {
+    width: 80%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: white;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.description {
+    text-align: center;
+    color: #7f8c8d;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    font-size: 16px;
+    margin-top: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    resize: vertical;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.error {
+    margin-top: 30px;
+    background: #fee;
+    padding: 20px;
+    border-left: 5px solid #e74c3c;
+    border-radius: 5px;
+}
+
+.error h3 {
+    color: #e74c3c;
+    margin-top: 0;
+}
+
+.result {
+    margin-top: 30px;
+    background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+    padding: 25px;
+    border-left: 5px solid #27ae60;
+    border-radius: 10px;
+}
+
+.result h3 {
+    color: #27ae60;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.analysis-details {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 3px solid #3498db;
+}
+
+.analysis-details h4 {
+    color: #3498db;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.analysis-item {
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.analysis-item strong {
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.keywords {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.matches {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.result-item {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    border-left: 3px solid #27ae60;
+}
+
+.result-item strong {
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.disease {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.prescription-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 3px solid #9b59b6;
+}
+
+.prescription-section h4 {
+    color: #9b59b6;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.prescription-general {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 3px solid #e74c3c;
+}
+
+.prescription-general strong {
+    color: #e74c3c;
+    font-size: 1.1em;
+}
+
+.medicines-list {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 3px solid #f39c12;
+}
+
+.medicines-list strong {
+    color: #f39c12;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.medicines-list ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.medicines-list li {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.symptom-specific {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 3px solid #3498db;
+}
+
+.symptom-specific strong {
+    color: #3498db;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.symptom-medicine {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 3px solid #27ae60;
+}
+
+.symptom-medicine h5 {
+    color: #27ae60;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.medicines {
+    margin-bottom: 10px;
+}
+
+.medicines strong {
+    color: #e67e22;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.medicines ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.medicines li {
+    margin-bottom: 3px;
+    color: #2c3e50;
+}
+
+.instructions {
+    margin-top: 10px;
+}
+
+.instructions strong {
+    color: #27ae60;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.instructions p {
+    margin: 0;
+    color: #2c3e50;
+    font-style: italic;
+}
+
+.general-instructions {
+    background: #fff3cd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border-left: 3px solid #f39c12;
+}
+
+.general-instructions strong {
+    color: #f39c12;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.general-instructions p {
+    margin: 0;
+    color: #856404;
+}
+
+.disclaimer {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: #856404;
+}
+
+.disclaimer p {
+    margin: 0;
+}
+
+.examples {
+    margin-top: 30px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #6c757d;
+}
+
+.examples h3 {
+    color: #495057;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.examples p {
+    color: #6c757d;
+    margin-bottom: 15px;
+}
+
+.examples ul {
+    color: #495057;
+    padding-left: 20px;
+}
+
+.examples li {
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    textarea {
+        height: 100px;
+    }
+    
+    .prescription-section {
+        padding: 15px;
+    }
+    
+    .symptom-medicine {
+        padding: 10px;
+    }
+}
